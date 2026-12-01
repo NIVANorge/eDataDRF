@@ -19,7 +19,7 @@ region as a single point, and estimating coordinates off maps. However,
 for the time being, the format is kept intentionally simple. All sites
 are reported as discrete points; and cases where any of the above
 operations are performed should be reported in the [comments
-field](#site-comment---string-free-optional).
+field](#site-comment).
 
 ``` r
 
@@ -39,9 +39,9 @@ initialise_sites_tibble()
 
 ## Variables
 
-### Site Code - String, free, mandatory
+### Site Code
 
-`SITE_CODE`
+`SITE_CODE` - *string, free, mandatory*
 
 A short, unique code identifying the sampled site. Although formatting
 is not enforced on this field, we recommend using an abbreviated
@@ -56,54 +56,53 @@ and
 [Measurements](https://NIVANorge.github.io/eDataDRF/articles/measurements_data.md)
 data tables.
 
-### Site Name - String, free, mandatory
+### Site Name
 
-`SITE_NAME`
+`SITE_NAME` - *string, free, mandatory*
 
 A longer form name of the site, potentially including details such as
 address, region, site type, etc. May be fully copied from source to
 enable easy tracing back of the relevant details.
 
-### Site Geographic Feature - String, controlled, mandatory
+### Site Geographic Feature
 
-`SITE_GEOGRAPHIC_FEATURE`
+`SITE_GEOGRAPHIC_FEATURE` - *string, controlled, mandatory*
 
 Categorisation of site type allows for broad comparisons to be made.
 Site Geographic feature is based on a variety of existing land-use
 taxonomy to facilitate conversion and comparison:
 
 - [LUCAS Land Use Cover
-  Hierachy](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=LUCAS_-_Land_use_and_land_cover_survey)
+  Hierarchy](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=LUCAS_-_Land_use_and_land_cover_survey)
   (EU)
 - [CORINE Land Cover
   inventory](https://land.copernicus.eu/en/products/corine-land-cover)
   (EU)
 - Water Framework Directive water body types
-- Marine Strategic Framework Directive water types
 
 These are summarised in the table below
 
-| Value | Description | LUCAS | CORINE | WFD | MSFD |
-|----|----|----|----|----|----|
-| Not relevant | Use when geographic feature is not applicable |  |  |  |  |
-| Not reported | Use when information exists but was not reported |  |  |  |  |
-| River, stream, canal | Flowing water bodies | G20 | 5.1.1 |  |  |
-| Lake, pond, pool, reservoir | Standing water bodies | G10 | 5.1.2 |  |  |
-| Ocean, sea, territorial waters | Marine waters | G40 | 5.2.3 |  |  |
-| Coastal, fjord | Coastal waters out to territorial water boundaries | G30 | 5.2.1 |  |  |
-| Estuary | Estuaries |  | 5.2.2 |  |  |
-| Drainage, sewer, artificial water | Human-made water channels |  |  |  |  |
-| Swamp, wetland | Water-saturated land | H00 | 4 |  |  |
-| Groundwater, aquifer | Subsurface water bodies |  |  |  |  |
-| WWTP | Wastewater treatment plant | U321 | 1.2.1 |  |  |
-| Artificial Land/Urban Areas | Built environment | A00 | 1 |  |  |
-| Landfills | Sites officially designated or functionally used for the disposal of waste | A00 | 1 |  |  |
-| Cropland | Agricultural land | B00 | 2 |  |  |
-| Woodland, forest | Tree-covered areas | C00 | 3.1 |  |  |
-| Shrubland | Areas dominated by shrubs | D00 | 3.2 |  |  |
-| Grassland | Areas dominated by grasses | E00 |  |  |  |
-| Bare land and lichen/moss | Sparsely vegetated areas | F00 | 3.3 |  |  |
-| Other | Specify details in [SITE_COMMENT](#site-comment) |  |  |  |  |
+| Value | Description | LUCAS | CORINE | WFD |
+|----|----|----|----|----|
+| Not relevant | Use when geographic feature is not applicable |  |  |  |
+| Not reported | Use when information exists but was not reported |  |  |  |
+| River, stream, canal | Flowing water bodies | G20 | 5.1.1 | River |
+| Lake, pond, pool, reservoir | Standing water bodies | G10 | 5.1.2 | Lake |
+| Ocean, sea, territorial waters | Marine waters | G40 | 5.2.3 |  |
+| Coastal, fjord | Coastal waters out to territorial water boundaries | G30 | 5.2.1 | Transitional, Coastal |
+| Estuary | Estuaries |  | 5.2.2 | Transitional |
+| Drainage, sewer, artificial water | Human-made water channels |  |  | Artificial water bodies |
+| Swamp, wetland | Water-saturated land | H00 | 4 |  |
+| Groundwater, aquifer | Subsurface water bodies |  |  | Groundwater |
+| WWTP | Wastewater treatment plant | U321 | 1.2.1 |  |
+| Artificial Land/Urban Areas | Built environment | A00 | 1 |  |
+| Landfills | Sites officially designated or functionally used for the disposal of waste | A00 | 1 |  |
+| Cropland | Agricultural land | B00 | 2 |  |
+| Woodland, forest | Tree-covered areas | C00 | 3.1 |  |
+| Shrubland | Areas dominated by shrubs | D00 | 3.2 |  |
+| Grassland | Areas dominated by grasses | E00 |  |  |
+| Bare land and lichen/moss | Sparsely vegetated areas | F00 | 3.3 |  |
+| Other | Specify details in [SITE_COMMENT](#site-comment) |  |  |  |
 
 #### Controlled Vocabulary
 
@@ -122,9 +121,9 @@ geographic_features_vocabulary()
 #> [19] "Glacier"                           "Other"
 ```
 
-### Site Geographic Feature Sub - String, controlled, mandatory
+### Site Geographic Feature Sub
 
-`SITE_GEOGRAPHIC_FEATURE_SUB`
+`SITE_GEOGRAPHIC_FEATURE_SUB` - *string, controlled, mandatory*
 
 In some cases geographic feature vocabulary may not have enough
 resolution to capture sampling sites. For example, in bodies of water,
@@ -142,9 +141,9 @@ geographic_features_sub_vocabulary()
 #> [5] "Water benthos"              "Other"
 ```
 
-### ISO Country - String, controlled, mandatory
+### ISO Country
 
-`COUNTRY_ISO`
+`COUNTRY_ISO` - *string, controlled, mandatory*
 
 Although the sheer size of countries makes them at times poor
 identifiers of geographical location, they remain useful data. Although
@@ -412,9 +411,9 @@ countries_vocabulary()
 #> [251] "Zimbabwe"
 ```
 
-### IHO Ocean/Sea - String, controlled, mandatory
+### IHO Ocean/Sea
 
-`OCEAN_IHO`
+`OCEAN_IHO` - *string, controlled, mandatory*
 
 As with countries, oceans are not necessarily the best geographical
 identifiers, but they provide useful, human-readable data for
@@ -506,9 +505,9 @@ areas_vocabulary()
 #> [141] "Baffin Bay"                  "Arctic Ocean"
 ```
 
-### Latitude - Numeric, free, mandatory
+### Latitude
 
-`LATITUDE`
+`LATITUDE` - *numeric, free, mandatory*
 
 Site latitude (north-south position, also known as northing, between
 -90.0° and +90.0°) is recorded in decimal decimal degrees. Arbitrary
@@ -523,9 +522,9 @@ we plan to include an explicit metric of spatial uncertainty. A latitude
 is always associated with a [Coordinate Reference
 System](#coordinate-reference-system).
 
-### Longitude - Numeric, free, mandatory
+### Longitude
 
-`LONGITUDE`
+`LONGITUDE` - *numeric, free, mandatory*
 
 Site longitude (east-west position, also known as easting, between
 -180.0° and +180.0°) is recorded in decimal decimal degrees. See
@@ -533,9 +532,9 @@ Site longitude (east-west position, also known as easting, between
 associated with a [Coordinate Reference
 System](#coordinate-reference-system).
 
-### Coordinate Reference System - String, controlled, mandatory
+### Coordinate Reference System
 
-`SITE_COORDINATE_SYSTEM`
+`SITE_COORDINATE_SYSTEM` - *string, controlled, mandatory*
 
 A site’s latitude and longitude are calculated using a reference system
 “placed” at a given point on the globe and parameterised within a given
@@ -567,21 +566,20 @@ coordinate_systems_vocabulary(common_only = TRUE)
 #> [7] "WGS 84 / UTM zone 33N" "WGS 84 / UTM zone 34N" "WGS 84 / UTM zone 35N"
 ```
 
-### Altitude Value - Numeric, free, mandatory
+### Altitude Value
 
-`ALTITUDE_VALUE`
+`ALTITUDE_VALUE` - *numeric, free, mandatory*
 
 Altitude value above or below sea level, including depth of water
 sampling (but *not* depth of ice or sediment cores). This data is
 frequently not available for sampling sites, in which case it can be
 reported as 0. Associated with an [altitude unit](#altitude-unit).
 
-### Altitude Unit - String, controlled, mandatory
+### Altitude Unit
 
-`ALTITUDE_UNIT`
+`ALTITUDE_UNIT` - *string, controlled, mandatory*
 
-Unit associated with [altitude
-value](#altitude-value---numeric-free-mandatory).
+Unit associated with [altitude value](#altitude-value).
 
 #### Controlled Vocabulary
 
@@ -591,21 +589,21 @@ altitude_units_vocabulary()
 #> [1] "km" "m"  "cm" "mm"
 ```
 
-### Entered By - String, free, mandatory
+### Entered By
 
-`ENTERED_BY`
+`ENTERED_BY` - *string, free, mandatory*
 
 The name or email address of the user entering data.
 
-### Entered Date - Date (ISO), free, mandatory
+### Entered Date
 
-`ENTERED_DATE`
+`ENTERED_DATE` - *date (ISO), free, mandatory*
 
 The date that site data were entered.
 
-### Site Comment - String, free, optional
+### Site Comment
 
-`SITE_COMMENT`
+`SITE_COMMENT` - *string, free, optional*
 
 Space for the recording of any additional notes or comments about the
 site deemed relevant, particularly any operations performed by the user

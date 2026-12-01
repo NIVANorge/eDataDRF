@@ -84,7 +84,7 @@
 
 
 
-      <small class="dont-index">Source: <a href="https://github.com/NIVANorge/eDataDRF/blob/v0.0.0.9006/vignettes/rationale.qmd" class="external-link"><code>vignettes/rationale.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/NIVANorge/eDataDRF/blob/main/vignettes/rationale.qmd" class="external-link"><code>vignettes/rationale.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -110,7 +110,7 @@
 <p>This work is supported by the Research Council of Norway (RCN-315969 EXPECT), EU-HEU-101057014 Project “PARC”, and NIVA’s Computational Toxicology Program (NCTP, RCN-160016).</p>
 <div class="cell">
 <div class="cell-output-display">
-<p>We gratefully thank the developers and contributors to the following software used in this work: R v. 4.6.2 and the following R packages: arrow v. 26.0.0, cpp11 v. 0.5.5, crsuggest v. 0.4, glue v. 1.8.1, grateful v. 0.3.0, gt v. 1.4.0, ISOcodes v. 2026.3.28, knitr v. 1.52, pointblank v. 0.12.4, quarto v. 1.5.1, rmarkdown v. 2.32, testthat v. 3.3.2, tidyselect v. 1.2.1, tidyverse v. 2.0.0, zip v. 3.0.2.</p>
+<p>We gratefully thank the developers and contributors to the following software used in this work: R v. 4.6.2 and the following R packages: arrow v. 26.0.1.1, cpp11 v. 0.5.5, crsuggest v. 0.4, glue v. 1.8.1, grateful v. 0.3.1, gt v. 1.4.0, ISOcodes v. 2026.3.28, knitr v. 1.52, pointblank v. 0.12.4, quarto v. 1.5.1, rmarkdown v. 2.32, testthat v. 3.3.2, tidyselect v. 1.2.1, tidyverse v. 2.0.0, zip v. 3.0.2.</p>
 </div>
 </div>
 </section><section class="section level2"><h2 id="declaration-of-generative-ai-use">Declaration of Generative AI Use<a class="anchor" aria-label="anchor" href="#declaration-of-generative-ai-use"></a>
@@ -125,7 +125,8 @@
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -134,8 +135,69 @@
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -149,6 +211,7 @@
         interactiveBorder: 10,
         theme: 'light-border',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;

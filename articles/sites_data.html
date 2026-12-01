@@ -84,7 +84,7 @@
 
 
 
-      <small class="dont-index">Source: <a href="https://github.com/NIVANorge/eDataDRF/blob/v0.0.0.9006/vignettes/sites_data.qmd" class="external-link"><code>vignettes/sites_data.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/NIVANorge/eDataDRF/blob/main/vignettes/sites_data.qmd" class="external-link"><code>vignettes/sites_data.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -96,7 +96,7 @@
     <section class="section level2"><h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
 <p><strong>Sites data</strong> captures information about the coordinates, land use, and administrative/geographical boundaries of sampling sites. In this format, we make the distinction between the sampled site - a fixed, physical point in space - and the <a href="compartments_data.html">compartment</a> - the type of medium sampled.</p>
-<p>Sampling sites are often reported in a variety of more-or-less FAIR formats, despite the availability of free, mature, well-characterised systems for defining position in space. Extraction of such data from reference objects may require conversion from minute-degrees to decimal degrees, reprojection in a different Coordinate Reference System, merging of multiple sampling sites, reporting a large, vague sampling region as a single point, and estimating coordinates off maps. However, for the time being, the format is kept intentionally simple. All sites are reported as discrete points; and cases where any of the above operations are performed should be reported in the <a href="#site-comment---string-free-optional">comments field</a>.</p>
+<p>Sampling sites are often reported in a variety of more-or-less FAIR formats, despite the availability of free, mature, well-characterised systems for defining position in space. Extraction of such data from reference objects may require conversion from minute-degrees to decimal degrees, reprojection in a different Coordinate Reference System, merging of multiple sampling sites, reporting a large, vague sampling region as a single point, and estimating coordinates off maps. However, for the time being, the format is kept intentionally simple. All sites are reported as discrete points; and cases where any of the above operations are performed should be reported in the <a href="#site-comment">comments field</a>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://NIVANorge.github.io/eDataDRF/">eDataDRF</a></span><span class="op">)</span></span></code></pre></div>
@@ -113,26 +113,25 @@
 </div>
 </section><section class="section level2"><h2 id="variables">Variables<a class="anchor" aria-label="anchor" href="#variables"></a>
 </h2>
-<section class="level2"><h3 id="site-code---string-free-mandatory">Site Code - String, free, mandatory<a class="anchor" aria-label="anchor" href="#site-code---string-free-mandatory"></a>
+<section class="level2"><h3 id="site-code">Site Code<a class="anchor" aria-label="anchor" href="#site-code"></a>
 </h3>
-<p><code>SITE_CODE</code></p>
+<p><code>SITE_CODE</code> - <em>string, free, mandatory</em></p>
 <p>A short, unique code identifying the sampled site. Although formatting is not enforced on this field, we recommend using an abbreviated combination of the campaign, long form site name and any details relevant to the site. For example:</p>
 <p>“Arctic Monitoring Program; Pelagic Sampling Point 37” -&gt; <code>AMP-Pelagic-37</code>. The site code is the primary key for sites data and is used as a foreign key in the <a href="samples_data.html">Samples</a> and <a href="measurements_data.html">Measurements</a> data tables.</p>
-</section><section class="level2"><h3 id="site-name---string-free-mandatory">Site Name - String, free, mandatory<a class="anchor" aria-label="anchor" href="#site-name---string-free-mandatory"></a>
+</section><section class="level2"><h3 id="site-name">Site Name<a class="anchor" aria-label="anchor" href="#site-name"></a>
 </h3>
-<p><code>SITE_NAME</code></p>
+<p><code>SITE_NAME</code> - <em>string, free, mandatory</em></p>
 <p>A longer form name of the site, potentially including details such as address, region, site type, etc. May be fully copied from source to enable easy tracing back of the relevant details.</p>
-</section><section class="level2"><h3 id="site-geographic-feature---string-controlled-mandatory">Site Geographic Feature - String, controlled, mandatory<a class="anchor" aria-label="anchor" href="#site-geographic-feature---string-controlled-mandatory"></a>
+</section><section class="level2"><h3 id="site-geographic-feature">Site Geographic Feature<a class="anchor" aria-label="anchor" href="#site-geographic-feature"></a>
 </h3>
-<p><code>SITE_GEOGRAPHIC_FEATURE</code></p>
+<p><code>SITE_GEOGRAPHIC_FEATURE</code> - <em>string, controlled, mandatory</em></p>
 <p>Categorisation of site type allows for broad comparisons to be made. Site Geographic feature is based on a variety of existing land-use taxonomy to facilitate conversion and comparison:</p>
 <ul>
 <li>
-<a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=LUCAS_-_Land_use_and_land_cover_survey" class="external-link">LUCAS Land Use Cover Hierachy</a> (EU)</li>
+<a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=LUCAS_-_Land_use_and_land_cover_survey" class="external-link">LUCAS Land Use Cover Hierarchy</a> (EU)</li>
 <li>
 <a href="https://land.copernicus.eu/en/products/corine-land-cover" class="external-link">CORINE Land Cover inventory</a> (EU)</li>
 <li>Water Framework Directive water body types</li>
-<li>Marine Strategic Framework Directive water types</li>
 </ul>
 <p>These are summarised in the table below</p>
 <table class="table caption-top">
@@ -142,13 +141,11 @@
 <th>LUCAS</th>
 <th>CORINE</th>
 <th>WFD</th>
-<th>MSFD</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td>Not relevant</td>
 <td>Use when geographic feature is not applicable</td>
-<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -159,23 +156,20 @@
 <td></td>
 <td></td>
 <td></td>
-<td></td>
 </tr>
 <tr class="odd">
 <td>River, stream, canal</td>
 <td>Flowing water bodies</td>
 <td>G20</td>
 <td>5.1.1</td>
-<td></td>
-<td></td>
+<td>River</td>
 </tr>
 <tr class="even">
 <td>Lake, pond, pool, reservoir</td>
 <td>Standing water bodies</td>
 <td>G10</td>
 <td>5.1.2</td>
-<td></td>
-<td></td>
+<td>Lake</td>
 </tr>
 <tr class="odd">
 <td>Ocean, sea, territorial waters</td>
@@ -183,31 +177,27 @@
 <td>G40</td>
 <td>5.2.3</td>
 <td></td>
-<td></td>
 </tr>
 <tr class="even">
 <td>Coastal, fjord</td>
 <td>Coastal waters out to territorial water boundaries</td>
 <td>G30</td>
 <td>5.2.1</td>
-<td></td>
-<td></td>
+<td>Transitional, Coastal</td>
 </tr>
 <tr class="odd">
 <td>Estuary</td>
 <td>Estuaries</td>
 <td></td>
 <td>5.2.2</td>
-<td></td>
-<td></td>
+<td>Transitional</td>
 </tr>
 <tr class="even">
 <td>Drainage, sewer, artificial water</td>
 <td>Human-made water channels</td>
 <td></td>
 <td></td>
-<td></td>
-<td></td>
+<td>Artificial water bodies</td>
 </tr>
 <tr class="odd">
 <td>Swamp, wetland</td>
@@ -215,22 +205,19 @@
 <td>H00</td>
 <td>4</td>
 <td></td>
-<td></td>
 </tr>
 <tr class="even">
 <td>Groundwater, aquifer</td>
 <td>Subsurface water bodies</td>
 <td></td>
 <td></td>
-<td></td>
-<td></td>
+<td>Groundwater</td>
 </tr>
 <tr class="odd">
 <td>WWTP</td>
 <td>Wastewater treatment plant</td>
 <td>U321</td>
 <td>1.2.1</td>
-<td></td>
 <td></td>
 </tr>
 <tr class="even">
@@ -239,14 +226,12 @@
 <td>A00</td>
 <td>1</td>
 <td></td>
-<td></td>
 </tr>
 <tr class="odd">
 <td>Landfills</td>
 <td>Sites officially designated or functionally used for the disposal of waste</td>
 <td>A00</td>
 <td>1</td>
-<td></td>
 <td></td>
 </tr>
 <tr class="even">
@@ -255,14 +240,12 @@
 <td>B00</td>
 <td>2</td>
 <td></td>
-<td></td>
 </tr>
 <tr class="odd">
 <td>Woodland, forest</td>
 <td>Tree-covered areas</td>
 <td>C00</td>
 <td>3.1</td>
-<td></td>
 <td></td>
 </tr>
 <tr class="even">
@@ -271,13 +254,11 @@
 <td>D00</td>
 <td>3.2</td>
 <td></td>
-<td></td>
 </tr>
 <tr class="odd">
 <td>Grassland</td>
 <td>Areas dominated by grasses</td>
 <td>E00</td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
@@ -287,13 +268,11 @@
 <td>F00</td>
 <td>3.3</td>
 <td></td>
-<td></td>
 </tr>
 <tr class="odd">
 <td>Other</td>
 <td>Specify details in <a href="#site-comment">SITE_COMMENT</a>
 </td>
-<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -316,9 +295,9 @@
 <span><span class="co">#&gt; [17] "Grassland"                         "Bare land and lichen/moss"        </span></span>
 <span><span class="co">#&gt; [19] "Glacier"                           "Other"</span></span></code></pre></div>
 </div>
-</section></section><section class="level2"><h3 id="site-geographic-feature-sub---string-controlled-mandatory">Site Geographic Feature Sub - String, controlled, mandatory<a class="anchor" aria-label="anchor" href="#site-geographic-feature-sub---string-controlled-mandatory"></a>
+</section></section><section class="level2"><h3 id="site-geographic-feature-sub">Site Geographic Feature Sub<a class="anchor" aria-label="anchor" href="#site-geographic-feature-sub"></a>
 </h3>
-<p><code>SITE_GEOGRAPHIC_FEATURE_SUB</code></p>
+<p><code>SITE_GEOGRAPHIC_FEATURE_SUB</code> - <em>string, controlled, mandatory</em></p>
 <p>In some cases geographic feature vocabulary may not have enough resolution to capture sampling sites. For example, in bodies of water, it may be important to distinguish between samples from the benthos, water column, water surface, etc. In this case, sub-features can be used to add additional precision.</p>
 <section class="level3"><h4 id="controlled-vocabulary-1">Controlled Vocabulary<a class="anchor" aria-label="anchor" href="#controlled-vocabulary-1"></a>
 </h4>
@@ -329,9 +308,9 @@
 <span><span class="co">#&gt; [3] "Water surface"              "Water column, pelagic zone"</span></span>
 <span><span class="co">#&gt; [5] "Water benthos"              "Other"</span></span></code></pre></div>
 </div>
-</section></section><section class="level2"><h3 id="iso-country---string-controlled-mandatory">ISO Country - String, controlled, mandatory<a class="anchor" aria-label="anchor" href="#iso-country---string-controlled-mandatory"></a>
+</section></section><section class="level2"><h3 id="iso-country">ISO Country<a class="anchor" aria-label="anchor" href="#iso-country"></a>
 </h3>
-<p><code>COUNTRY_ISO</code></p>
+<p><code>COUNTRY_ISO</code> - <em>string, controlled, mandatory</em></p>
 <p>Although the sheer size of countries makes them at times poor identifiers of geographical location, they remain useful data. Although this variable is marked as mandatory, it is possible to enter “Not relevant” when sites are out of the territory of any nation (e.g. in international waters). The <a href="https://www.iso.org/iso-3166-country-codes.html" class="external-link">ISO 3166 set of country codes</a> is used, via the R package <code>{iso}</code>.</p>
 <section class="level3"><h4 id="controlled-vocabulary-2">Controlled Vocabulary<a class="anchor" aria-label="anchor" href="#controlled-vocabulary-2"></a>
 </h4>
@@ -590,9 +569,9 @@
 <span><span class="co">#&gt; [250] "Zambia"                                      </span></span>
 <span><span class="co">#&gt; [251] "Zimbabwe"</span></span></code></pre></div>
 </div>
-</section></section><section class="level2"><h3 id="iho-oceansea---string-controlled-mandatory">IHO Ocean/Sea - String, controlled, mandatory<a class="anchor" aria-label="anchor" href="#iho-oceansea---string-controlled-mandatory"></a>
+</section></section><section class="level2"><h3 id="iho-oceansea">IHO Ocean/Sea<a class="anchor" aria-label="anchor" href="#iho-oceansea"></a>
 </h3>
-<p><code>OCEAN_IHO</code></p>
+<p><code>OCEAN_IHO</code> - <em>string, controlled, mandatory</em></p>
 <p>As with countries, oceans are not necessarily the best geographical identifiers, but they provide useful, human-readable data for understanding sampling sites. The <a href="https://doi.org/10.14284/323" class="external-link">International Hydrographic Organisation’s version 3 Sea Areas</a> dataset is used to provide a reasonably-standardised set of names for seas and oceans. As with <a href="#iso-country">ISO Country</a>, Ocean is mandatory but should be marked as “Not relevant” when the site is on land.</p>
 <p>Where sampling sites are located in national territory but also in or near (intentionally vague) an ocean or sea, we recommend recording both variables.</p>
 <section class="level3"><h4 id="controlled-vocabulary-3">Controlled Vocabulary<a class="anchor" aria-label="anchor" href="#controlled-vocabulary-3"></a>
@@ -672,17 +651,17 @@
 <span><span class="co">#&gt; [139] "Beaufort Sea"                "Barents Sea"                </span></span>
 <span><span class="co">#&gt; [141] "Baffin Bay"                  "Arctic Ocean"</span></span></code></pre></div>
 </div>
-</section></section><section class="level2"><h3 id="latitude---numeric-free-mandatory">Latitude - Numeric, free, mandatory<a class="anchor" aria-label="anchor" href="#latitude---numeric-free-mandatory"></a>
+</section></section><section class="level2"><h3 id="latitude">Latitude<a class="anchor" aria-label="anchor" href="#latitude"></a>
 </h3>
-<p><code>LATITUDE</code></p>
+<p><code>LATITUDE</code> - <em>numeric, free, mandatory</em></p>
 <p>Site latitude (north-south position, also known as northing, between -90.0° and +90.0°) is recorded in decimal decimal degrees. Arbitrary precision (within the bounds of R’s numeric data type) is possible, but the degree of precision reported (i.e. decimal places) should be appropriate to the actual sampling. 3 decimal places corresponds to approximately 111 m accuracy, and 4 to within 11 m. Under some circumstances this can cause somewhat confusing combinations of coordinates and site types; for example, a site may be reported as being on land but with coordinates that are clearly in the ocean. In future, we plan to include an explicit metric of spatial uncertainty. A latitude is always associated with a <a href="#coordinate-reference-system">Coordinate Reference System</a>.</p>
-</section><section class="level2"><h3 id="longitude---numeric-free-mandatory">Longitude - Numeric, free, mandatory<a class="anchor" aria-label="anchor" href="#longitude---numeric-free-mandatory"></a>
+</section><section class="level2"><h3 id="longitude">Longitude<a class="anchor" aria-label="anchor" href="#longitude"></a>
 </h3>
-<p><code>LONGITUDE</code></p>
+<p><code>LONGITUDE</code> - <em>numeric, free, mandatory</em></p>
 <p>Site longitude (east-west position, also known as easting, between -180.0° and +180.0°) is recorded in decimal decimal degrees. See <a href="#latitude">Latitude</a> for further details. A longitude is always associated with a <a href="#coordinate-reference-system">Coordinate Reference System</a>.</p>
-</section><section class="level2"><h3 id="coordinate-reference-system---string-controlled-mandatory">Coordinate Reference System - String, controlled, mandatory<a class="anchor" aria-label="anchor" href="#coordinate-reference-system---string-controlled-mandatory"></a>
+</section><section class="level2"><h3 id="coordinate-reference-system">Coordinate Reference System<a class="anchor" aria-label="anchor" href="#coordinate-reference-system"></a>
 </h3>
-<p><code>SITE_COORDINATE_SYSTEM</code></p>
+<p><code>SITE_COORDINATE_SYSTEM</code> - <em>string, controlled, mandatory</em></p>
 <p>A site’s latitude and longitude are calculated using a reference system “placed” at a given point on the globe and parameterised within a given region. This Coordinate Reference System (CRS) is a necessary component of any geographical coordinate data. In most global datasets, the World Geodetic System, 1984 version (WGS 84) is used. However, national or other local datasets may use a variety of CRS, such as the Universal Transverse Mercator (UTM), which projects the Earth into a series of square or rectangular zones; in this case, it is necessary to know the CRS and the grid number.</p>
 <p>This controlled vocabulary uses the package <code>{crsuggest}</code>, which in turn uses the EPSG Dataset v10.019, (product of the International Association of Oil &amp; Gas Producers, <a href="https://epsg.org/terms-of-use.html" class="external-link">terms of use</a>). However, because the full 6000+ CRS included would be impractically large for the associated UI, we filter this down to a small set of systems relevant to the test cases used with the format so far. In future, CRS metadata will be used to automatically filter available CRS based on the desired geographical scope.</p>
 <section class="level3"><h4 id="controlled-vocabulary-4">Controlled Vocabulary<a class="anchor" aria-label="anchor" href="#controlled-vocabulary-4"></a>
@@ -694,14 +673,14 @@
 <span><span class="co">#&gt; [4] "WGS 84"                "ETRS89"                "WGS 84 / UTM zone 32N"</span></span>
 <span><span class="co">#&gt; [7] "WGS 84 / UTM zone 33N" "WGS 84 / UTM zone 34N" "WGS 84 / UTM zone 35N"</span></span></code></pre></div>
 </div>
-</section></section><section class="level2"><h3 id="altitude-value---numeric-free-mandatory">Altitude Value - Numeric, free, mandatory<a class="anchor" aria-label="anchor" href="#altitude-value---numeric-free-mandatory"></a>
+</section></section><section class="level2"><h3 id="altitude-value">Altitude Value<a class="anchor" aria-label="anchor" href="#altitude-value"></a>
 </h3>
-<p><code>ALTITUDE_VALUE</code></p>
+<p><code>ALTITUDE_VALUE</code> - <em>numeric, free, mandatory</em></p>
 <p>Altitude value above or below sea level, including depth of water sampling (but <em>not</em> depth of ice or sediment cores). This data is frequently not available for sampling sites, in which case it can be reported as 0. Associated with an <a href="#altitude-unit">altitude unit</a>.</p>
-</section><section class="level2"><h3 id="altitude-unit---string-controlled-mandatory">Altitude Unit - String, controlled, mandatory<a class="anchor" aria-label="anchor" href="#altitude-unit---string-controlled-mandatory"></a>
+</section><section class="level2"><h3 id="altitude-unit">Altitude Unit<a class="anchor" aria-label="anchor" href="#altitude-unit"></a>
 </h3>
-<p><code>ALTITUDE_UNIT</code></p>
-<p>Unit associated with <a href="#altitude-value---numeric-free-mandatory">altitude value</a>.</p>
+<p><code>ALTITUDE_UNIT</code> - <em>string, controlled, mandatory</em></p>
+<p>Unit associated with <a href="#altitude-value">altitude value</a>.</p>
 <section class="level3"><h4 id="controlled-vocabulary-5">Controlled Vocabulary<a class="anchor" aria-label="anchor" href="#controlled-vocabulary-5"></a>
 </h4>
 <div class="cell">
@@ -709,17 +688,17 @@
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/altitude_units_vocabulary.html">altitude_units_vocabulary</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "km" "m"  "cm" "mm"</span></span></code></pre></div>
 </div>
-</section></section><section class="level2"><h3 id="entered-by---string-free-mandatory">Entered By - String, free, mandatory<a class="anchor" aria-label="anchor" href="#entered-by---string-free-mandatory"></a>
+</section></section><section class="level2"><h3 id="entered-by">Entered By<a class="anchor" aria-label="anchor" href="#entered-by"></a>
 </h3>
-<p><code>ENTERED_BY</code></p>
+<p><code>ENTERED_BY</code> - <em>string, free, mandatory</em></p>
 <p>The name or email address of the user entering data.</p>
-</section><section class="level2"><h3 id="entered-date---date-iso-free-mandatory">Entered Date - Date (ISO), free, mandatory<a class="anchor" aria-label="anchor" href="#entered-date---date-iso-free-mandatory"></a>
+</section><section class="level2"><h3 id="entered-date">Entered Date<a class="anchor" aria-label="anchor" href="#entered-date"></a>
 </h3>
-<p><code>ENTERED_DATE</code></p>
+<p><code>ENTERED_DATE</code> - <em>date (ISO), free, mandatory</em></p>
 <p>The date that site data were entered.</p>
-</section><section class="level2"><h3 id="site-comment---string-free-optional">Site Comment - String, free, optional<a class="anchor" aria-label="anchor" href="#site-comment---string-free-optional"></a>
+</section><section class="level2"><h3 id="site-comment">Site Comment<a class="anchor" aria-label="anchor" href="#site-comment"></a>
 </h3>
-<p><code>SITE_COMMENT</code></p>
+<p><code>SITE_COMMENT</code> - <em>string, free, optional</em></p>
 <p>Space for the recording of any additional notes or comments about the site deemed relevant, particularly any operations performed by the user on sites data, such as merging sites, converting a sampling region to a discrete point, or estimating point coordinates from a map.</p>
 </section></section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -730,7 +709,8 @@
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -739,8 +719,69 @@
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -754,6 +795,7 @@
         interactiveBorder: 10,
         theme: 'light-border',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;

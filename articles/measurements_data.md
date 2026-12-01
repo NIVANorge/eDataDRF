@@ -114,7 +114,7 @@ statistics with uncertainty bounds (mean, mode, etc; 95% CI, SD, SE,
 range, etc.). Uncertainty Type provides a non-exhaustive classification
 system for these.
 
-Where the data source reports uncertaintly, the
+Where the data source reports uncertainty, the
 [Upper](#uncertainty-upper-bound) and [Lower](#uncertainty-lower-bound)
 should also be reported.
 

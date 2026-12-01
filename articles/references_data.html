@@ -84,7 +84,7 @@
 
 
 
-      <small class="dont-index">Source: <a href="https://github.com/NIVANorge/eDataDRF/blob/v0.0.0.9006/vignettes/references_data.qmd" class="external-link"><code>vignettes/references_data.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/NIVANorge/eDataDRF/blob/main/vignettes/references_data.qmd" class="external-link"><code>vignettes/references_data.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -160,11 +160,11 @@
 </section><section class="level2"><h3 id="publisher">Publisher<a class="anchor" aria-label="anchor" href="#publisher"></a>
 </h3>
 <p><code>PUBLISHER</code> - <em>string, free, conditional on reference type</em></p>
-<p>The publisher of a reference object. Conditionally mandatory if <a href="#reference-type---string-controlled-mandatory">Reference Type</a> is <code>Book</code> or <code>Report</code>.</p>
+<p>The publisher of a reference object. Conditionally mandatory if <a href="#reference-type">Reference Type</a> is <code>Book</code> or <code>Report</code>.</p>
 </section><section class="level2"><h3 id="institution">Institution<a class="anchor" aria-label="anchor" href="#institution"></a>
 </h3>
 <p><code>INSTITUTION</code> - <em>string, free, conditional on reference type</em></p>
-<p>The primary instition responsible for a referenced object. Conditionally mandatory if <a href="#reference-type---string-controlled-mandatory">Reference Type</a> is <code>Report</code>.</p>
+<p>The primary institution responsible for a referenced object. Conditionally mandatory if <a href="#reference-type">Reference Type</a> is <code>Report</code>.</p>
 </section><section class="level2"><h3 id="doi">DOI<a class="anchor" aria-label="anchor" href="#doi"></a>
 </h3>
 <p><code>DOI</code> - <em>String, free, optional</em> If available, the Digital Object Identifier associated with a reference object. Optional, but the preferred identifier when available.</p>
@@ -173,7 +173,7 @@
 </h3>
 <p><code>URL</code> - <em>String, free, optional</em></p>
 <p>A Uniform Resource Locator (URL, i.e. web address) linking to the referenced object, if available. Optional.</p>
-</section><section class="level2"><h3 id="isbn-issn">ISBN ISSN<a class="anchor" aria-label="anchor" href="#isbn-issn"></a>
+</section><section class="level2"><h3 id="isbnissn">ISBN/ISSN<a class="anchor" aria-label="anchor" href="#isbnissn"></a>
 </h3>
 <p><code>ISBN_ISSN</code> - <em>String, free, optional</em></p>
 <p>An International Standard Book Number (ISBN, 10 or 13 digits) or International Standard Serial Number (ISSN, 8 digits) associated with a book or periodical. Optional.</p>
@@ -198,7 +198,8 @@
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -207,8 +208,69 @@
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -222,6 +284,7 @@
         interactiveBorder: 10,
         theme: 'light-border',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;

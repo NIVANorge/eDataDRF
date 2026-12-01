@@ -110,16 +110,15 @@ The issue of a named journal an article was published in. Optional.
 `PUBLISHER` - *string, free, conditional on reference type*
 
 The publisher of a reference object. Conditionally mandatory if
-[Reference Type](#reference-type---string-controlled-mandatory) is
-`Book` or `Report`.
+[Reference Type](#reference-type) is `Book` or `Report`.
 
 ### Institution
 
 `INSTITUTION` - *string, free, conditional on reference type*
 
-The primary instition responsible for a referenced object. Conditionally
-mandatory if [Reference
-Type](#reference-type---string-controlled-mandatory) is `Report`.
+The primary institution responsible for a referenced object.
+Conditionally mandatory if [Reference Type](#reference-type) is
+`Report`.
 
 ### DOI
 
@@ -137,7 +136,7 @@ information.
 A Uniform Resource Locator (URL, i.e. web address) linking to the
 referenced object, if available. Optional.
 
-### ISBN ISSN
+### ISBN/ISSN
 
 `ISBN_ISSN` - *String, free, optional*
 
