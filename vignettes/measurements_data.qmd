@@ -78,7 +78,7 @@ The numeric measured value of the parameter, if available.
 
 Many [Measured values](#measured-value) are reported as aggregated statistics with uncertainty bounds (mean, mode, etc; 95% CI, SD, SE, range, etc.). Uncertainty Type provides a non-exhaustive classification system for these.
 
-Where the data source reports uncertaintly, the [Upper](#uncertainty-upper-bound) and [Lower](#uncertainty-lower-bound) should also be reported.
+Where the data source reports uncertainty, the [Upper](#uncertainty-upper-bound) and [Lower](#uncertainty-lower-bound) should also be reported.
 
 ### Controlled Vocabulary
 
