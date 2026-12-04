@@ -130,21 +130,33 @@ test_that("initialise_CREED_data_tibble creates correct structure", {
 
 # Test Vocabulary Functions ----
 
-test_that("geographic_features_vocabulary returns character vector", {
+test_that("geographic_features_vocabulary returns a dataframe", {
   result <- geographic_features_vocabulary()
 
-  expect_type(result, "character")
-  expect_gt(length(result), 0)
-  expect_true("Not relevant" %in% result)
-  expect_true("River, stream, canal" %in% result)
+  expect_s3_class(result, "data.frame")
+  expect_gt(nrow(result), 0)
+  expect_true(all(
+    c("feature_code", "site_geographic_feature", "definition") %in%
+      names(result)
+  ))
+  expect_true("Not relevant" %in% result$site_geographic_feature)
+  expect_true("River, stream, canal" %in% result$site_geographic_feature)
+  expect_false(anyDuplicated(result$site_geographic_feature) > 0)
+  expect_false(anyNA(result))
 })
 
-test_that("geographic_features_sub_vocabulary returns character vector", {
+test_that("geographic_features_sub_vocabulary returns a dataframe", {
   result <- geographic_features_sub_vocabulary()
 
-  expect_type(result, "character")
-  expect_gt(length(result), 0)
-  expect_true("Not relevant" %in% result)
+  expect_s3_class(result, "data.frame")
+  expect_gt(nrow(result), 0)
+  expect_true(all(
+    c("feature_sub_code", "site_geographic_feature_sub", "definition") %in%
+      names(result)
+  ))
+  expect_true("Not relevant" %in% result$site_geographic_feature_sub)
+  expect_false(anyDuplicated(result$site_geographic_feature_sub) > 0)
+  expect_false(anyNA(result))
 })
 
 test_that("coordinate_systems_vocabulary returns character vector", {
@@ -195,25 +207,62 @@ test_that("measured_types_vocabulary returns character vector", {
   expect_true("Concentration" %in% result)
 })
 
-test_that("environ_compartments_vocabulary returns character vector", {
+test_that("environ_compartments_vocabulary returns a dataframe", {
   result <- environ_compartments_vocabulary()
 
-  expect_type(result, "character")
-  expect_gt(length(result), 0)
+  expect_s3_class(result, "data.frame")
+  expect_gt(nrow(result), 0)
   expect_true(all(
-    c("Aquatic", "Atmospheric", "Terrestrial", "Biota") %in% result
+    c("compartment_code", "environmental_compartment", "definition") %in%
+      names(result)
+  ))
+  expect_true(all(
+    c("Aquatic", "Atmospheric", "Terrestrial", "Biota") %in%
+      result$environmental_compartment
+  ))
+  expect_false(anyDuplicated(result$environmental_compartment) > 0)
+})
+
+test_that("environ_compartments_sub_vocabulary returns a dataframe", {
+  result <- environ_compartments_sub_vocabulary()
+
+  expect_s3_class(result, "data.frame")
+  expect_gt(nrow(result), 0)
+  expect_true(all(
+    c(
+      "subcompartment_code",
+      "environmental_compartment",
+      "environmental_compartment_sub",
+      "definition"
+    ) %in%
+      names(result)
+  ))
+  expect_true(all(
+    c("Aquatic", "Atmospheric", "Terrestrial", "Biota") %in%
+      result$environmental_compartment
+  ))
+  expect_false(anyDuplicated(result$environmental_compartment_sub) > 0)
+  expect_false(anyNA(result))
+})
+
+test_that("every compartment in the sub-compartment table is a real compartment", {
+  compartments <- environ_compartments_vocabulary()
+  subcompartments <- environ_compartments_sub_vocabulary()
+
+  expect_true(all(
+    subcompartments$environmental_compartment %in%
+      compartments$environmental_compartment
   ))
 })
 
-test_that("environ_compartments_sub_vocabulary returns named list", {
-  result <- environ_compartments_sub_vocabulary()
+test_that("every compartment has at least one sub-compartment", {
+  compartments <- environ_compartments_vocabulary()
+  subcompartments <- environ_compartments_sub_vocabulary()
 
-  expect_type(result, "list")
   expect_true(all(
-    c("Aquatic", "Atmospheric", "Terrestrial", "Biota") %in% names(result)
+    compartments$environmental_compartment %in%
+      subcompartments$environmental_compartment
   ))
-  expect_type(result$Aquatic, "character")
-  expect_gt(length(result$Aquatic), 0)
 })
 
 test_that("measured_categories_vocabulary returns character vector", {

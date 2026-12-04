@@ -1,0 +1,28 @@
+metadata:
+  table_name: environmental_compartment_vocab
+  table_description: Controlled vocabulary for environmental compartments.
+  table_schema: vocab
+  last_updated: 2026.12.04
+  updated_by: SAW
+vocabulary:
+  Aqu:
+    environmental_compartment: Aquatic
+    definition: Liquids, sediments, and sludge
+  Atm:
+    environmental_compartment: Atmospheric
+    definition: Indoor and outdoor air
+  Ter:
+    environmental_compartment: Terrestrial
+    definition: Soil and terrestrial residue
+  Bio:
+    environmental_compartment: Biota
+    definition: Samples from living or dead organisms pre-decay
+  Not-Reported:
+    environmental_compartment: Not reported
+    definition: Compartment not reported
+  Not-Relevant:
+    environmental_compartment: Not relevant
+    definition: Compartment not relevant
+  Other:
+    environmental_compartment: Other
+    definition: Compartment not described by vocabulary. Please contact to discuss addition.

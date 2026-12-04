@@ -1,0 +1,25 @@
+metadata:
+  table_name: site_geographic_feature_sub_vocab
+  table_description: Controlled vocabulary for site geographic feature sub-categories.
+  table_schema: vocab
+  last_updated: 2026.12.04
+  updated_by: SAW
+vocabulary:
+  Not-Relevant:
+    site_geographic_feature_sub: Not relevant
+    definition: Use when geographic feature sub-category is not applicable
+  Not-Reported:
+    site_geographic_feature_sub: Not reported
+    definition: Use when information exists but was not reported
+  Wat-Sur:
+    site_geographic_feature_sub: Water surface
+    definition: Surface of a body of water
+  Wat-Col:
+    site_geographic_feature_sub: Water column, pelagic zone
+    definition: Open water between surface and bed
+  Wat-Ben:
+    site_geographic_feature_sub: Water benthos
+    definition: Bed of a body of water
+  Other:
+    site_geographic_feature_sub: Other
+    definition: Sub-category not described by vocabulary. Specify in comments.

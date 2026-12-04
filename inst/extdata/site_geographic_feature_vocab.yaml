@@ -1,0 +1,67 @@
+metadata:
+  table_name: site_geographic_feature_vocab
+  table_description: Controlled vocabulary for site geographic features.
+  table_schema: vocab
+  last_updated: 2026.12.04
+  updated_by: SAW
+vocabulary:
+  Not-Relevant:
+    site_geographic_feature: Not relevant
+    definition: Use when geographic feature is not applicable
+  Not-Reported:
+    site_geographic_feature: Not reported
+    definition: Use when information exists but was not reported
+  River:
+    site_geographic_feature: River, stream, canal
+    definition: Flowing water bodies (natural or uncovered artificial)
+  Lake:
+    site_geographic_feature: Lake, pond, pool, reservoir
+    definition: Standing water bodies
+  Ocean:
+    site_geographic_feature: Ocean, sea, territorial waters
+    definition: Marine waters
+  Coast:
+    site_geographic_feature: Coastal, fjord
+    definition: Coastal waters out to territorial water boundaries
+  Estuary:
+    site_geographic_feature: Estuary
+    definition: River estuaries
+  Drainage:
+    site_geographic_feature: Drainage, sewer, artificial water
+    definition: Human-made water channels (typically covered)
+  Swamp:
+    site_geographic_feature: Swamp, wetland
+    definition: Water-saturated land
+  Groundwater:
+    site_geographic_feature: Groundwater, aquifer
+    definition: Subsurface water bodies
+  WWTP:
+    site_geographic_feature: WWTP
+    definition: Wastewater treatment plants
+  Artifical:
+    site_geographic_feature: Artificial Land/Urban Areas
+    definition: Built environment
+  Landfill:
+    site_geographic_feature: Landfills
+    definition: Waste disposal sites
+  Cropland:
+    site_geographic_feature: Cropland
+    definition: Agricultural land
+  Woods:
+    site_geographic_feature: Woodland, forest
+    definition: Tree-covered areas
+  Shrubland:
+    site_geographic_feature: Shrubland
+    definition: Areas dominated by shrubs
+  Grass:
+    site_geographic_feature: Grassland
+    definition: Areas dominated by grasses
+  Bare_land:
+    site_geographic_feature: Bare land and lichen/moss
+    definition: Sparsely vegetated areas
+  Glacier:
+    site_geographic_feature: Glacier
+    definition: Glaciers and permanent ice
+  Other:
+    site_geographic_feature: Other
+    definition: Feature not described by vocabulary. Specify in comments.

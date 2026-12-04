@@ -11,6 +11,8 @@ Description: The eData Data Reporting Format is a format for the reporting of ch
     and validation functions for structuring chemical occurrence data, as well as spatial, social, biological, geographical, and other metadata.
 License: MIT + file LICENSE
 URL: https://NIVANorge.github.io/eDataDRF/, https://github.com/NIVANorge/eDataDRF
+Depends: 
+    R (>= 4.1.0)
 Imports: 
     arrow,
     cpp11,
@@ -27,6 +29,7 @@ Imports:
     stringr,
     tibble,
     tidyselect,
+    yaml,
     zip
 Suggests: 
     knitr,

@@ -23,7 +23,7 @@ To install this package, you will need the `{devtools}` package:
 
 ```{r}
 #| eval: false
-  devtools::install_github("NIVANorge/eDataDRF")
+devtools::install_github("NIVANorge/eDataDRF")
 ```
 
 ## Usage
@@ -67,23 +67,19 @@ Where external data sources are used to generate a vocabulary, functions may wra
 
 ```{r}
 # returns a named vector
-measured_categories_vocabulary() 
-
-# returns a nested list
-environ_compartments_sub_vocabulary()[1] 
+measured_categories_vocabulary()
 
 # returns a tibble
-extraction_protocols_vocabulary()[1:5, 3] 
+extraction_protocols_vocabulary()[1:5, 3]
 
 # calls bind_rows() on four *_protocol_vocabulary() functions to return a tibble
-protocol_options_vocabulary()[1:5, 3] 
+protocol_options_vocabulary()[1:5, 3]
 
 # calls crsuggest::crs_sf, filters to most common/relevant to Norway
-coordinate_systems_vocabulary(common_only = TRUE) 
+coordinate_systems_vocabulary(common_only = TRUE)
 
 # returns a vector
-ocean_vocabulary()[1:20] 
-
+ocean_vocabulary()[1:20]
 ```
 
 # Is something missing?

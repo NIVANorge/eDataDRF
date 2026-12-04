@@ -7,14 +7,14 @@
 environ_compartments_sub_vocabulary()
 }
 \value{
-A named list of character vectors with sub-compartment options for each main compartment
+A dataframe of sub-compartments, parent compartment, and definitions
 }
 \description{
 Returns controlled vocabulary mapping for environmental sub-compartments organized by main compartment.
 }
 \details{
-Provides a hierarchical structure of environmental sub-compartments grouped by their
-main compartment type (Aquatic, Atmospheric, Terrestrial, Biota).
+Returns a table of environmental sub-compartments grouped by their
+main compartment type (Aquatic, Atmospheric, Terrestrial, Biota), reading from environmental_compartment_sub_vocab.yaml.
 }
 \examples{
 head(environ_compartments_sub_vocabulary(), 5)

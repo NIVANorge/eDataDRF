@@ -7,10 +7,11 @@
 geographic_features_vocabulary()
 }
 \value{
-A character vector of geographic feature options
+A dataframe of geographic features (\code{site_geographic_feature}), their codes, and definitions
 }
 \description{
-Returns controlled vocabulary options for site geographic features.
+Returns a table of controlled vocabulary options for site geographic features,
+reading from site_geographic_feature_vocab.yaml.
 }
 \examples{
 geographic_features_vocabulary()

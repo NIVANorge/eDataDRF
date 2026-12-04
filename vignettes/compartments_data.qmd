@@ -20,6 +20,8 @@ The compartments data table is used to generate relevant combinations of samples
 ```{r}
 #| label: setup
 library(eDataDRF)
+library(yaml)
+library(knitr)
 ```
 
 ```{r}
@@ -38,9 +40,9 @@ Identifies which of the earth's spheres the sample originated from: aquatic (hyd
 ### Controlled Vocabulary
 
 ```{r}
-#| label: environ_compartment
+#| label: environ_compartment_vocab
 
-environ_compartments_vocabulary()
+environ_compartments_vocabulary() |> kable()
 ```
 
 ## Environmental Sub-Compartment
@@ -51,9 +53,9 @@ Environmental compartments have been sub-divided into a series of subcompartment
 ### Controlled Vocabulary
 
 ```{r}
-#| label: environ_compartment_sub
+#| label: environ_compartment_sub_vocab
 
-environ_compartments_sub_vocabulary()
+environ_compartments_sub_vocabulary() |> kable()
 ```
 
 ## Measured Category

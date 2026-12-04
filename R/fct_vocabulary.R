@@ -1,55 +1,47 @@
 #' Controlled vocabulary for the `SITE_GEOGRAPHIC_FEATURE` column, Sites table
 #'
-#' Returns controlled vocabulary options for site geographic features.
+#' Returns a table of controlled vocabulary options for site geographic features,
+#' reading from site_geographic_feature_vocab.yaml.
 #'
-#' @return A character vector of geographic feature options
+#' @return A dataframe of geographic features (`site_geographic_feature`), their codes, and definitions
 #' @family site
+#' @importFrom yaml read_yaml
 #' @examples
 #' geographic_features_vocabulary()
 #' @export
 geographic_features_vocabulary <- function() {
-  c(
-    "Not relevant",
-    "Not reported",
-    "River, stream, canal",
-    "Lake, pond, pool, reservoir",
-    "Ocean, sea, territorial waters",
-    "Coastal, fjord",
-    "Estuary",
-    "Drainage, sewer, artificial water",
-    "Swamp, wetland",
-    "Groundwater, aquifer",
-    "WWTP",
-    "Artificial Land/Urban Areas",
-    "Landfills",
-    "Cropland",
-    "Woodland, forest",
-    "Shrubland",
-    "Grassland",
-    "Bare land and lichen/moss",
-    "Glacier",
-    "Other"
-  )
+  read_yaml(
+    file = system.file(
+      "extdata",
+      "site_geographic_feature_vocab.yaml",
+      package = "eDataDRF",
+      mustWork = TRUE
+    )
+  )$vocabulary |>
+    bind_rows(.id = "feature_code")
 }
 
 #' Controlled vocabulary for the `SITE_GEOGRAPHIC_FEATURE_SUB` column, Sites table
 #'
-#' Returns controlled vocabulary options for geographic feature subcategories.
+#' Returns a table of controlled vocabulary options for geographic feature subcategories,
+#' reading from site_geographic_feature_sub_vocab.yaml.
 #'
-#' @return A character vector of geographic feature subcategory options
+#' @return A dataframe of geographic feature subcategories (`site_geographic_feature_sub`), their codes, and definitions
 #' @family site
+#' @importFrom yaml read_yaml
 #' @examples
 #' geographic_features_sub_vocabulary()
 #' @export
 geographic_features_sub_vocabulary <- function() {
-  c(
-    "Not relevant",
-    "Not reported",
-    "Water surface",
-    "Water column, pelagic zone",
-    "Water benthos",
-    "Other"
-  )
+  read_yaml(
+    file = system.file(
+      "extdata",
+      "site_geographic_feature_sub_vocab.yaml",
+      package = "eDataDRF",
+      mustWork = TRUE
+    )
+  )$vocabulary |>
+    bind_rows(.id = "feature_sub_code")
 }
 
 #' Controlled vocabulary for the `SITE_COORDINATE_SYSTEM` column, Sites table
@@ -483,70 +475,47 @@ measured_types_vocabulary <- function() {
 #' Returns controlled vocabulary mapping for environmental sub-compartments organized by main compartment.
 #'
 #' @details
-#' Provides a hierarchical structure of environmental sub-compartments grouped by their
-#' main compartment type (Aquatic, Atmospheric, Terrestrial, Biota).
+#' Returns a table of environmental sub-compartments grouped by their
+#' main compartment type (Aquatic, Atmospheric, Terrestrial, Biota), reading from environmental_compartment_sub_vocab.yaml.
 #'
-#' @return A named list of character vectors with sub-compartment options for each main compartment
+#' @return A dataframe of sub-compartments, parent compartment, and definitions
 #' @family compartment
+#' @importFrom yaml read_yaml
 #' @examples
 #' head(environ_compartments_sub_vocabulary(), 5)
 #' @export
 environ_compartments_sub_vocabulary <- function() {
-  list(
-    "Aquatic" = c(
-      "Freshwater" = "Freshwater",
-      "Marine/Salt Water" = "Marine/Salt Water",
-      "Brackish/Transitional Water" = "Brackish/Transitional Water",
-      "Groundwater" = "Groundwater",
-      "Wastewater" = "Wastewater",
-      "Liquid Growth Medium" = "Liquid Growth Medium",
-      "Rainwater" = "Rainwater",
-      "Stormwater" = "Stormwater",
-      "Leachate" = "Leachate",
-      "Aquatic Sediment" = "Aquatic Sediment",
-      "Porewater" = "Porewater",
-      "Sludge" = "Sludge",
-      "Snow/Ice" = "Snow/Ice"
-    ),
-    "Atmospheric" = c(
-      "Indoor Air" = "Indoor Air",
-      "Outdoor Air" = "Outdoor Air"
-    ),
-    "Terrestrial" = c(
-      "Terrestrial Biological Residue" = "Terrestrial Biological Residue",
-      "Soil H Horizon (Peat)" = "Soil H Horizon (Peat)",
-      "Soil O Horizon (Organic)" = "Soil O Horizon (Organic)",
-      "Soil A Horizon (Topsoil)" = "Soil A Horizon (Topsoil)",
-      "Soil E Horizon (Mineral)" = "Soil E Horizon (Mineral)",
-      "Soil S Horizon (Mineral)" = "Soil S Horizon (Mineral)",
-      "Soil C Horizon (Parent Material)" = "Soil C Horizon (Parent Material)",
-      "Soil R Horizon (Bedrock)" = "Soil R Horizon (Bedrock)"
-    ),
-    "Biota" = c(
-      "Biota, Terrestrial" = "Biota, Terrestrial",
-      "Biota, Aquatic" = "Biota, Aquatic",
-      "Biota, Atmospheric" = "Biota, Atmospheric",
-      "Biota, Other" = "Biota, Other"
-    ),
-    "Not relevant" = c(),
-    "Not reported" = c(),
-    "Other" = c()
-  )
+  read_yaml(
+    file = system.file(
+      "extdata",
+      "environmental_compartment_sub_vocab.yaml",
+      package = "eDataDRF",
+      mustWork = TRUE
+    )
+  )$vocabulary |>
+    bind_rows(.id = "subcompartment_code")
 }
 
 #' Controlled vocabulary for the `ENVIRON_COMPARTMENT` column, Compartments table
 #'
-#' Returns controlled vocabulary options for broad environmental compartments.
-#' Calls \code{names(environ_compartments_sub_vocabulary())} to return the first
-#' level of the list.
+#' Returns a table of controlled vocabulary options for broad environmental compartments.
+#' Reads from environmental_compartment_vocab.yaml.
 #'
-#' @return A character vector of environmental compartment options
+#' @return A dataframe of environmental compartments, their codes, and definitions
 #' @family compartment
 #' @examples
 #' environ_compartments_vocabulary()
 #' @export
 environ_compartments_vocabulary <- function() {
-  names(environ_compartments_sub_vocabulary())
+  read_yaml(
+    file = system.file(
+      "extdata",
+      "environmental_compartment_vocab.yaml",
+      package = "eDataDRF",
+      mustWork = TRUE
+    )
+  )$vocabulary |>
+    bind_rows(.id = "compartment_code")
 }
 
 #' Controlled vocabulary for the `MEASURED_CATEGORY` column, Compartments table

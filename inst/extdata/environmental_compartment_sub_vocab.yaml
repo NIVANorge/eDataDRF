@@ -1,0 +1,127 @@
+metadata:
+  table_name: environmental_compartment_sub_vocab
+  table_description: Controlled vocabulary for environmental sub-compartments.
+  table_schema: vocab
+  last_updated: 2026.12.04
+  updated_by: SAW
+vocabulary:
+  Aqu-Fre:
+    environmental_compartment: Aquatic
+    environmental_compartment_sub: Freshwater
+    definition: Surface freshwater in liquid state, with little to no salt present.
+  Aqu-Mar:
+    environmental_compartment: Aquatic
+    environmental_compartment_sub: Marine/Salt Water
+    definition: Surface saline water, open seas and oceans.
+  Aqu-Bra:
+    environmental_compartment: Aquatic
+    environmental_compartment_sub: Brackish/Transitional Water
+    definition: 'Partially saline surface water: estuaries, mangroves, brackish water.'
+  Aqu-Gro:
+    environmental_compartment: Aquatic
+    environmental_compartment_sub: Groundwater
+    definition: Groundwater and aquifers.
+  Aqu-Was:
+    environmental_compartment: Aquatic
+    environmental_compartment_sub: Wastewater
+    definition: Highly contaminated water (any salinity)
+  Aqu-LGM:
+    environmental_compartment: Aquatic
+    environmental_compartment_sub: Liquid Growth Medium
+    definition: Artificial media created for the culturing of organisms
+  Aqu-Rai:
+    environmental_compartment: Aquatic
+    environmental_compartment_sub: Rainwater
+    definition: Liquid precipitation intercepted before substantial contact with the ground or other water bodies.
+  Aqu-Sto:
+    environmental_compartment: Aquatic
+    environmental_compartment_sub: Stormwater
+    definition: Liquid precipitation after substantial contact with ground, runoff, etc.
+  Aqu-Lea:
+    environmental_compartment: Aquatic
+    environmental_compartment_sub: Leachate
+    definition: Liquid leachate from landfills, etc.
+  Aqu-Sed:
+    environmental_compartment: Aquatic
+    environmental_compartment_sub: Aquatic Sediment
+    definition: Sediment layers from aquatic systems (regardless of salinity)
+  Aqu-Por:
+    environmental_compartment: Aquatic
+    environmental_compartment_sub: Porewater
+    definition: Interstitial water in sediment or soil pores
+  Aqu-Slu:
+    environmental_compartment: Aquatic
+    environmental_compartment_sub: Sludge
+    definition: Semi-solid mixture of particles and liquid
+  Aqu-Sno:
+    environmental_compartment: Aquatic
+    environmental_compartment_sub: Snow/Ice
+    definition: Frozen or partially melted water
+  Atm-Ind:
+    environmental_compartment: Atmospheric
+    environmental_compartment_sub: Indoor Air
+    definition: Air sampled from indoors.
+  Atm-Out:
+    environmental_compartment: Atmospheric
+    environmental_compartment_sub: Outdoor Air
+    definition: Air sampled from outdoors
+  Ter-Res:
+    environmental_compartment: Terrestrial
+    environmental_compartment_sub: Terrestrial Biological Residue
+    definition: Biological residue, e.g. faeces, carrion, litter
+  Ter-SHH:
+    environmental_compartment: Terrestrial
+    environmental_compartment_sub: Soil H Horizon (Peat)
+    definition: Water-saturated, partly decayed organic soils, e.g. peat
+  Ter-SOH:
+    environmental_compartment: Terrestrial
+    environmental_compartment_sub: Soil O Horizon (Organic)
+    definition: Drier organic soils
+  Ter-SAH:
+    environmental_compartment: Terrestrial
+    environmental_compartment_sub: Soil A Horizon (Topsoil)
+    definition: Mineral soils formed at surface or below O horizon.
+  Ter-SEH:
+    environmental_compartment: Terrestrial
+    environmental_compartment_sub: Soil E Horizon (Mineral)
+    definition: Sand/silt-based mineral soils below O-horizon
+  Ter-SSH:
+    environmental_compartment: Terrestrial
+    environmental_compartment_sub: Soil S Horizon (Mineral)
+    definition: Non-horizon mistakenly added. Candidate for removal.
+  Ter-SCH:
+    environmental_compartment: Terrestrial
+    environmental_compartment_sub: Soil C Horizon (Parent Material)
+    definition: (Un)weathered layer of parent mineral material above bedrock
+  Ter-SRH:
+    environmental_compartment: Terrestrial
+    environmental_compartment_sub: Soil R Horizon (Bedrock)
+    definition: Solid, parent rock.
+  Bio-Ter:
+    environmental_compartment: Biota
+    environmental_compartment_sub: Biota, Terrestrial
+    definition: Organisms that reproduce on land (inc. aquatic mammals such as seals)
+  Bio-Aqu:
+    environmental_compartment: Biota
+    environmental_compartment_sub: Biota, Aquatic
+    definition: Organisms that reproduce in water (inc. amphibians)
+  Bio-Atm:
+    environmental_compartment: Biota
+    environmental_compartment_sub: Biota, Atmospheric
+    definition: Organisms that reproduce in air (e.g. aeroplankton but not birds)
+  Bio-Oth:
+    environmental_compartment: Biota
+    environmental_compartment_sub: Biota, Other
+    definition: Other organisms not terrestrial, aquatic, or atmospheric.
+  Not-Reported:
+    environmental_compartment: Not reported
+    environmental_compartment_sub: Not reported
+    definition: Compartment not reported
+  Not-Relevant:
+    environmental_compartment: Not relevant
+    environmental_compartment_sub: Not relevant
+    definition: Compartment not relevant
+  Other:
+    environmental_compartment: Other
+    environmental_compartment_sub: Other
+    definition: Compartment not adequately described by existing vocabulary. Please contact to discuss addition.

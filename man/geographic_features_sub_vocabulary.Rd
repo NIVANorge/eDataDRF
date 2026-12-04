@@ -7,10 +7,11 @@
 geographic_features_sub_vocabulary()
 }
 \value{
-A character vector of geographic feature subcategory options
+A dataframe of geographic feature subcategories (\code{site_geographic_feature_sub}), their codes, and definitions
 }
 \description{
-Returns controlled vocabulary options for geographic feature subcategories.
+Returns a table of controlled vocabulary options for geographic feature subcategories,
+reading from site_geographic_feature_sub_vocab.yaml.
 }
 \examples{
 geographic_features_sub_vocabulary()

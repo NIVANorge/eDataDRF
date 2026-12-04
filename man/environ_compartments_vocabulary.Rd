@@ -7,12 +7,11 @@
 environ_compartments_vocabulary()
 }
 \value{
-A character vector of environmental compartment options
+A dataframe of environmental compartments, their codes, and definitions
 }
 \description{
-Returns controlled vocabulary options for broad environmental compartments.
-Calls \code{names(environ_compartments_sub_vocabulary())} to return the first
-level of the list.
+Returns a table of controlled vocabulary options for broad environmental compartments.
+Reads from environmental_compartment_vocab.yaml.
 }
 \examples{
 environ_compartments_vocabulary()

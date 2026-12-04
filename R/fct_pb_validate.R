@@ -430,7 +430,8 @@ pb_validate_sites <- function(
       col_vals_in_set(
         label = "Check SITE_GEOGRAPHIC_FEATURE is in geographic_features_vocabulary()",
         columns = SITE_GEOGRAPHIC_FEATURE,
-        set = geographic_features_vocabulary(),
+        set = geographic_features_vocabulary() |>
+          pull(site_geographic_feature),
         actions = actions
       ) |>
 
@@ -438,7 +439,8 @@ pb_validate_sites <- function(
       col_vals_in_set(
         label = "Check SITE_GEOGRAPHIC_FEATURE_SUB is in geographic_features_sub_vocabulary()",
         columns = SITE_GEOGRAPHIC_FEATURE_SUB,
-        set = geographic_features_sub_vocabulary(),
+        set = geographic_features_sub_vocabulary() |>
+          pull(site_geographic_feature_sub),
         actions = actions
       ) |>
 
@@ -591,13 +593,13 @@ pb_validate_samples <- function(
       col_vals_in_set(
         label = "Check ENVIRON_COMPARTMENT is in environ_compartments_vocabulary()",
         columns = ENVIRON_COMPARTMENT,
-        set = environ_compartments_vocabulary(),
+        set = environ_compartments_vocabulary() |> pull(environmental_compartment),
         actions = actions
       ) |>
       col_vals_in_set(
         label = "Check ENVIRON_COMPARTMENT_SUB is in environ_compartments_sub_vocabulary()",
         columns = ENVIRON_COMPARTMENT_SUB,
-        set = environ_compartments_sub_vocabulary() |> flatten(),
+        set = environ_compartments_sub_vocabulary() |> pull(environmental_compartment_sub),
         actions = actions
       )
 
@@ -707,7 +709,9 @@ pb_validate_biota <- function(
       col_vals_in_set(
         label = "Check ENVIRON_COMPARTMENT_SUB is in environ_compartments_sub_vocabulary()$Biota",
         columns = ENVIRON_COMPARTMENT_SUB,
-        set = environ_compartments_sub_vocabulary()$Biota,
+        set = environ_compartments_sub_vocabulary() |>
+          filter(environmental_compartment == "Biota") |>
+          pull(environmental_compartment_sub),
         actions = actions
       ) |>
 
@@ -822,13 +826,13 @@ pb_validate_measurements <- function(
       col_vals_in_set(
         label = "Check ENVIRON_COMPARTMENT is in environ_compartments_vocabulary()",
         columns = ENVIRON_COMPARTMENT,
-        set = environ_compartments_vocabulary(),
+        set = environ_compartments_vocabulary() |> pull(environmental_compartment),
         actions = actions
       ) |>
       col_vals_in_set(
         label = "Check ENVIRON_COMPARTMENT_SUB is in environ_compartments_sub_vocabulary()",
         columns = ENVIRON_COMPARTMENT_SUB,
-        set = environ_compartments_sub_vocabulary() |> flatten(),
+        set = environ_compartments_sub_vocabulary() |> pull(environmental_compartment_sub),
         actions = actions
       ) |>
 
