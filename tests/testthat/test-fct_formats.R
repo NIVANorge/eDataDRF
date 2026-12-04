@@ -191,12 +191,17 @@ test_that("altitude_units_vocabulary returns character vector", {
   expect_true(all(c("km", "m", "cm", "mm") %in% result))
 })
 
-test_that("parameter_types_vocabulary returns character vector", {
+test_that("parameter_types_vocabulary returns a dataframe", {
   result <- parameter_types_vocabulary()
 
-  expect_type(result, "character")
-  expect_gt(length(result), 0)
-  expect_true("Stressor" %in% result)
+  expect_s3_class(result, "data.frame")
+  expect_gt(nrow(result), 0)
+  expect_true(all(
+    c("parameter_type_code", "parameter_type", "definition") %in% names(result)
+  ))
+  expect_true("Stressor" %in% result$parameter_type)
+  expect_false(anyDuplicated(result$parameter_type) > 0)
+  expect_false(anyNA(result))
 })
 
 test_that("measured_types_vocabulary returns character vector", {

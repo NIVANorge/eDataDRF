@@ -7,11 +7,12 @@
 parameter_types_vocabulary()
 }
 \value{
-A character vector of parameter type options
+A dataframe of parameter types (\code{parameter_type}), their codes, and definitions
 }
 \description{
-Returns controlled vocabulary options for broad parameter classifications:
-stressors, background levels, quality parameters, etc.
+Returns a table of controlled vocabulary options for broad parameter classifications:
+stressors, background levels, quality parameters, etc. Reads from
+parameter_type_vocab.yaml.
 }
 \examples{
 parameter_types_vocabulary()

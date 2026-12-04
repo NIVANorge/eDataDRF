@@ -389,24 +389,26 @@ parameters_vocabulary <- function() {
 
 #' Controlled vocabulary for the `PARAMETER_TYPES` column, Parameters table
 #'
-#' Returns controlled vocabulary options for broad parameter classifications:
-#' stressors, background levels, quality parameters, etc.
+#' Returns a table of controlled vocabulary options for broad parameter classifications:
+#' stressors, background levels, quality parameters, etc. Reads from
+#' parameter_type_vocab.yaml.
 #'
-#' @return A character vector of parameter type options
+#' @return A dataframe of parameter types (`parameter_type`), their codes, and definitions
 #' @family parameter
+#' @importFrom yaml read_yaml
 #' @examples
 #' parameter_types_vocabulary()
 #' @export
 parameter_types_vocabulary <- function() {
-  c(
-    "Not relevant",
-    "Stressor",
-    "Quality parameter",
-    "Normalisation",
-    "Background",
-    "Ecological Indicator",
-    "Other"
-  )
+  read_yaml(
+    file = system.file(
+      "extdata",
+      "parameter_type_vocab.yaml",
+      package = "eDataDRF",
+      mustWork = TRUE
+    )
+  )$vocabulary |>
+    bind_rows(.id = "parameter_type_code")
 }
 
 #' Controlled vocabulary for the `PARAMETER_TYPES_SUB` column, Parameters table

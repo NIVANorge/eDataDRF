@@ -328,7 +328,7 @@ pb_validate_parameters <- function(
       col_vals_in_set(
         label = "Check PARAMETER_TYPE is in parameter_types_vocabulary()",
         columns = PARAMETER_TYPE,
-        set = parameter_types_vocabulary(),
+        set = parameter_types_vocabulary() |> pull(parameter_type),
         actions = actions
       ) |>
       col_vals_in_set(

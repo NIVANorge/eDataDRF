@@ -1,0 +1,28 @@
+metadata:
+  table_name: parameter_type_vocab
+  table_description: Controlled vocabulary for parameter types.
+  table_schema: vocab
+  last_updated: 2026.12.04
+  updated_by: SAW
+vocabulary:
+  Not-Relevant:
+    parameter_type: Not relevant
+    definition: 'Parameter type not relevant.'
+  Stressor:
+    parameter_type: Stressor
+    definition: 'Measurable stressor: chemical, radiation, etc.'
+  Quality:
+    parameter_type: Quality parameter
+    definition: 'Compartment quality parameter e.g. pH'
+  Normal:
+    parameter_type: Normalisation
+    definition: 'Normalisation value for other parameter'
+  Background:
+    parameter_type: Background
+    definition: 'Background count or measure'
+  Eco-Indicator:
+    parameter_type: Ecological Indicator
+    definition: 'Ecological quality/biodiversity indicator'
+  Other:
+    parameter_type: Other
+    definition: 'Other parameter type'
