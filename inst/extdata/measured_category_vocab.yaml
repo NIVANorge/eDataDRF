@@ -1,0 +1,16 @@
+metadata:
+  table_name: measured_category_vocab
+  table_description: Controlled vocabulary for measurement context categories.
+  table_schema: vocab
+  last_updated: 2026.12.04
+  updated_by: SAW
+vocabulary:
+  Ext:
+    measured_category: External
+    definition: External media. Default for non-biotic compartments.
+  Int:
+    measured_category: Internal
+    definition: Internal to an organism.
+  Sur:
+    measured_category: Surface
+    definition: Surface of an organism, at the interface with its environment.

@@ -520,24 +520,30 @@ environ_compartments_vocabulary <- function() {
 
 #' Controlled vocabulary for the `MEASURED_CATEGORY` column, Compartments table
 #'
-#' Returns controlled vocabulary options for measurement context categories.
+#' Returns a table of controlled vocabulary options for measurement context categories,
+#' reading from measured_category_vocab.yaml.
 #'
 #' @details
 #' Provides standardised categories indicating where measurements were taken relative
 #' to organisms (inside an organism, from its surface, or external to the organism (default))
 #'
-#' @return A named character vector of measured category options
+#' @return A dataframe of measured categories (`measured_category`), their codes, and definitions
 #' @family compartment
 #' @family measurement
+#' @importFrom yaml read_yaml
 #' @examples
 #' measured_categories_vocabulary()
 #' @export
 measured_categories_vocabulary <- function() {
-  c(
-    "External" = "External Media",
-    "Internal" = "Internal to Organism",
-    "Surface" = "Surface of Organism"
-  )
+  read_yaml(
+    file = system.file(
+      "extdata",
+      "measured_category_vocab.yaml",
+      package = "eDataDRF",
+      mustWork = TRUE
+    )
+  )$vocabulary |>
+    bind_rows(.id = "measured_category_code")
 }
 
 #' Controlled vocabulary for the `SPECIES_NAME` column, Biota table

@@ -265,12 +265,20 @@ test_that("every compartment has at least one sub-compartment", {
   ))
 })
 
-test_that("measured_categories_vocabulary returns character vector", {
+test_that("measured_categories_vocabulary returns a dataframe", {
   result <- measured_categories_vocabulary()
 
-  expect_type(result, "character")
-  expect_equal(length(result), 3)
-  expect_true(all(c("External", "Internal", "Surface") %in% names(result)))
+  expect_s3_class(result, "data.frame")
+  expect_equal(nrow(result), 3)
+  expect_true(all(
+    c("measured_category_code", "measured_category", "definition") %in%
+      names(result)
+  ))
+  expect_setequal(
+    result$measured_category,
+    c("External", "Internal", "Surface")
+  )
+  expect_false(anyNA(result))
 })
 
 test_that("tissue_types_vocabulary returns character vector", {

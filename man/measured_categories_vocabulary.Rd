@@ -7,10 +7,11 @@
 measured_categories_vocabulary()
 }
 \value{
-A named character vector of measured category options
+A dataframe of measured categories (\code{measured_category}), their codes, and definitions
 }
 \description{
-Returns controlled vocabulary options for measurement context categories.
+Returns a table of controlled vocabulary options for measurement context categories,
+reading from measured_category_vocab.yaml.
 }
 \details{
 Provides standardised categories indicating where measurements were taken relative
