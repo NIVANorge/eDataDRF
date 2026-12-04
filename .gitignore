@@ -72,3 +72,6 @@ _extensions/*
 
 # Raw source data for data-raw scripts (too large to track)
 data-raw/ChemicalTaxonomies_v1.1.txt
+inst/extdata/0026726-261118162104854.csv
+inst/extdata/Biota_2026-12-02-095205.csv
+inst/extdata/Vannmiljø_Art_2026-12-02.xlsx
