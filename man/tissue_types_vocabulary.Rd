@@ -7,13 +7,16 @@
 tissue_types_vocabulary()
 }
 \value{
-A character vector of tissue type options
+A dataframe of tissue types (\code{sample_tissue}), their codes, definitions and ontology IDs
 }
 \description{
-Returns controlled vocabulary options for biological tissue types.
+Returns a table of controlled vocabulary options for biological tissue types,
+reading from tissue_type_vocab.yaml.
 }
 \details{
-In future, this will be standardised with the BRENDA and/or Uberon tissue ontologies.
+Each tissue has columns for its Uberon (\code{uberon_id}) and BRENDA Tissue Ontology
+(\code{bto_id}) identifiers, to be filled in as the vocabulary is standardised with
+those ontologies.
 }
 \examples{
 tissue_types_vocabulary()

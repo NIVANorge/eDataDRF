@@ -286,12 +286,25 @@ test_that("measured_categories_vocabulary returns a dataframe", {
   expect_false(anyNA(result))
 })
 
-test_that("tissue_types_vocabulary returns character vector", {
+test_that("tissue_types_vocabulary returns a dataframe", {
   result <- tissue_types_vocabulary()
 
-  expect_type(result, "character")
-  expect_gt(length(result), 0)
-  expect_true("Whole body" %in% result)
+  expect_s3_class(result, "data.frame")
+  expect_gt(nrow(result), 0)
+  expect_true(all(
+    c(
+      "tissue_id",
+      "tissue_name",
+      "rnum",
+      "description",
+      "uberon_id",
+      "brenda_id",
+      "is_deprecated"
+    ) %in%
+      names(result)
+  ))
+  expect_false(anyNA(result$tissue_id))
+  expect_false(anyNA(result$tissue_name))
 })
 
 test_that("lifestage_vocabulary returns character vector", {

@@ -595,57 +595,28 @@ species_names_vocabulary <- function() {
 
 #' Controlled vocabulary for the `SAMPLE_TISSUE` column, Biota table
 #'
-#' Returns controlled vocabulary options for biological tissue types.
+#' Returns a table of controlled vocabulary options for biological tissue types,
+#' reading from tissue_ontology_full.yaml. This is a copy of the cleaned RADB tissue
+#' ontology as of 16.12.2026, and should not be modified without coordinating with RADB.
 #'
-#' @details
-#' In future, this will be standardised with the BRENDA and/or Uberon tissue ontologies.
 #'
-#' @return A character vector of tissue type options
+#' @return A dataframe of tissue types (`sample_tissue`), their codes, definitions and ontology IDs
 #' @family biota
+#' @importFrom yaml read_yaml
 #' @examples
 #' tissue_types_vocabulary()
 #' @export
 tissue_types_vocabulary <- function() {
-  c(
-    "Not reported",
-    "Not relevant",
-    "Whole body",
-    "Total soft tissues",
-    "Muscle",
-    "Liver",
-    "Kidney",
-    "Fat/Adipose",
-    "Skin",
-    "Bone",
-    "Pyloric caeca",
-    "Body wall",
-    "Brain",
-    "Heart",
-    "Lung",
-    "Gill",
-    "Gonad",
-    "Shell",
-    "Carapace",
-    "Digestive Gland",
-    "Mantle",
-    "Blood",
-    "Egg",
-    "Larva",
-    "Leaf",
-    "Root",
-    "Stem",
-    "Fruit",
-    "Seed",
-    "Brown meat",
-    "Shoot tips",
-    "Disc skeleton",
-    "Echinoid corona",
-    "Bile",
-    "Plant tissue",
-    "Shoot tip",
-    "Total soft tissues minus gonads",
-    "Other"
-  )
+  read_yaml(
+    file = system.file(
+      "extdata",
+      "tissue_ontology_full.yaml",
+      package = "eDataDRF",
+      mustWork = TRUE
+    )
+  )$vocabulary |>
+    bind_rows() |>
+    filter(!is_deprecated)
 }
 
 #' Controlled vocabulary for the `SAMPLE_SPECIES_LIFESTAGE` column, Biota table

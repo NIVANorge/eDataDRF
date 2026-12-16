@@ -593,13 +593,15 @@ pb_validate_samples <- function(
       col_vals_in_set(
         label = "Check ENVIRON_COMPARTMENT is in environ_compartments_vocabulary()",
         columns = ENVIRON_COMPARTMENT,
-        set = environ_compartments_vocabulary() |> pull(environmental_compartment),
+        set = environ_compartments_vocabulary() |>
+          pull(environmental_compartment),
         actions = actions
       ) |>
       col_vals_in_set(
         label = "Check ENVIRON_COMPARTMENT_SUB is in environ_compartments_sub_vocabulary()",
         columns = ENVIRON_COMPARTMENT_SUB,
-        set = environ_compartments_sub_vocabulary() |> pull(environmental_compartment_sub),
+        set = environ_compartments_sub_vocabulary() |>
+          pull(environmental_compartment_sub),
         actions = actions
       )
 
@@ -725,7 +727,7 @@ pb_validate_biota <- function(
       col_vals_in_set(
         label = "Check SAMPLE_TISSUE is in tissue_types_vocabulary()",
         columns = SAMPLE_TISSUE,
-        set = tissue_types_vocabulary(),
+        set = tissue_types_vocabulary() |> pull(tissue_name),
         actions = actions
       ) |>
       col_vals_in_set(
@@ -826,13 +828,15 @@ pb_validate_measurements <- function(
       col_vals_in_set(
         label = "Check ENVIRON_COMPARTMENT is in environ_compartments_vocabulary()",
         columns = ENVIRON_COMPARTMENT,
-        set = environ_compartments_vocabulary() |> pull(environmental_compartment),
+        set = environ_compartments_vocabulary() |>
+          pull(environmental_compartment),
         actions = actions
       ) |>
       col_vals_in_set(
         label = "Check ENVIRON_COMPARTMENT_SUB is in environ_compartments_sub_vocabulary()",
         columns = ENVIRON_COMPARTMENT_SUB,
-        set = environ_compartments_sub_vocabulary() |> pull(environmental_compartment_sub),
+        set = environ_compartments_sub_vocabulary() |>
+          pull(environmental_compartment_sub),
         actions = actions
       ) |>
 
